@@ -30,8 +30,10 @@ applies its configuration, by [sops-nix](https://github.com/Mic92/sops-nix).
 
    When a program expects the value inside a larger file, render that file with `sops.templates` and
    `config.sops.placeholder."<module>/<name>"`.
+
 2. **Write the value** with `sops edit nix/modules/<module>/secrets.yaml`. This is always done by a person: `sops` reads
    the machine key through `sudo`.
+
 3. **Apply the configuration**, and check the result without reading the value, for example the file's owner and mode.
 
 ## Boundaries
