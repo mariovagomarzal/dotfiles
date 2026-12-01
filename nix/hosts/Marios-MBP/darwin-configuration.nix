@@ -39,7 +39,7 @@
     fish.darwin
     keepassxc.darwin
     linearmouse.darwin
-    loop.darwin
+    looper.darwin
     sops.darwin
     steam.darwin
     tailscale.darwin

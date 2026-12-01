@@ -52,5 +52,6 @@
     typst.home-darwin
     mpv.home-darwin
     vesktop.home-darwin
+    looper.home-darwin
   ];
 }
