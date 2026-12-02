@@ -54,7 +54,13 @@
 
       "files.insertFinalNewline" = true;
 
-      "extensions.autoUpdate" = false;
+      "extensions.autoUpdate" = "off";
+
+      # The catppuccin theme validates its settings with a schema it publishes on GitHub. VS Code merges these domains
+      # with the ones it trusts by default.
+      "json.schemaDownload.trustedDomains" = {
+        "https://raw.githubusercontent.com/catppuccin/vscode/" = true;
+      };
 
       "[markdown]" = {
         "editor.tabSize" = 2;
