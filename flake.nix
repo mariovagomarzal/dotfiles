@@ -28,6 +28,10 @@
       url = "github:frankea/homebrew-whisky";
       flake = false;
     };
+    homebrew-mariovagomarzal = {
+      url = "github:mariovagomarzal/homebrew-tap";
+      flake = false;
+    };
 
     home-manager = {
       url = "github:nix-community/home-manager";

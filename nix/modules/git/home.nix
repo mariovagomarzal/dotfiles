@@ -38,6 +38,9 @@ in {
         defaultBranch = "main";
       };
 
+      # The first push of a new branch creates it on the remote and tracks it.
+      push.autoSetupRemote = true;
+
       color = {
         ui = "auto";
         branch = {

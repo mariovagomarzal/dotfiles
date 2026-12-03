@@ -107,7 +107,7 @@ configurations.
         mru-spaces = true;
 
         expose-animation-duration = 0.5;
-        expose-group-apps = false;
+        expose-group-apps = true;
 
         # Show Mission Control with the vertical swipe set in the trackpad defaults.
         showMissionControlGestureEnabled = true;
