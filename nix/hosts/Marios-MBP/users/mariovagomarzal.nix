@@ -8,6 +8,7 @@
     calibre.home
     catppuccin.home
     claude-code.home
+    cloudflare.home
     codex.home
     delta.home
     dotfiles.home
