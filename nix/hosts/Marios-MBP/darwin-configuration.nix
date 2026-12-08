@@ -30,6 +30,7 @@
     firefox.darwin
     ghostty.darwin
     godot.darwin
+    jellyfin.darwin
     google-chrome.darwin
     obsidian.darwin
     macos.darwin
