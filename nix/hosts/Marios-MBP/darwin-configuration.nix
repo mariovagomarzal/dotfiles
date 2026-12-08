@@ -26,6 +26,7 @@
   imports = with flake.modules; [
     homebrew.darwin
     calibre.darwin
+    cloudflare.darwin
     eduvpn.darwin
     firefox.darwin
     ghostty.darwin
