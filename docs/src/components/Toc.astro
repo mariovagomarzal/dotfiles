@@ -47,12 +47,10 @@ const shown = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
 
   h2 {
     margin-bottom: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: var(--size-xs);
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-muted);
+    font-size: var(--size-sm);
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-text);
   }
 
   ul {
@@ -65,30 +63,19 @@ const shown = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3)
     margin-top: 0.3rem;
   }
 
-  ul {
-    border-left: 1px solid var(--color-border);
-  }
-
   a {
     display: block;
-    margin-left: -1px;
-    padding-left: 0.75rem;
-    border-left: 2px solid transparent;
     color: var(--color-muted);
     text-decoration: none;
   }
 
   .depth-3 a {
-    padding-left: 1.5rem;
+    padding-left: 0.75rem;
   }
 
-  a:hover {
-    color: var(--color-text);
-  }
-
+  a:hover,
   a[aria-current] {
-    color: var(--color-text);
-    border-left-color: var(--color-accent);
+    color: var(--color-accent);
   }
 </style>
 

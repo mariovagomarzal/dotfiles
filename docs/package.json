@@ -12,7 +12,6 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@mariovagomarzal/lattice": "^0.2.0",
     "astro": "^7.1.6",
     "marked": "^16.0.0"
   },

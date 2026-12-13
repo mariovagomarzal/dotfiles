@@ -1,9 +1,16 @@
-@import "@mariovagomarzal/lattice/lattice.css";
-
+/* The palette is Catppuccin, the theme of the machines themselves: Latte by day and Mocha by night, with the mauve
+   accent they use. The header is filled with the accent, as in Material for MkDocs. */
 :root {
-  /* Semantic roles on top of the palette. */
-  --color-accent: var(--color-orange);
-  --color-on-accent: var(--color-base);
+  --color-base: #eff1f5;
+  --color-surface: #e6e9ef;
+  --color-border: #ccd0da;
+  --color-text: #4c4f69;
+  --color-muted: #6c6f85;
+  --color-accent: #8839ef;
+  --color-on-accent: #ffffff;
+  --color-header: #8839ef;
+  --color-on-header: #ffffff;
+  color-scheme: light;
 
   /* Type scale. */
   --size-xs: 0.75rem;
@@ -14,10 +21,24 @@
   --size-2xl: 2rem;
 
   /* Layout: a fixed sidebar and table of contents around a column sized for reading. */
-  --bar: 3.25rem;
+  --bar: 3.5rem;
   --sidebar: 16rem;
   --toc: 14rem;
   --measure: 46rem;
+  --radius: 6px;
+}
+
+:root[data-theme="dark"] {
+  --color-base: #1e1e2e;
+  --color-surface: #181825;
+  --color-border: #313244;
+  --color-text: #cdd6f4;
+  --color-muted: #a6adc8;
+  --color-accent: #cba6f7;
+  --color-on-accent: #11111b;
+  --color-header: #cba6f7;
+  --color-on-header: #11111b;
+  color-scheme: dark;
 }
 
 *,
@@ -34,8 +55,8 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-size: var(--size-base);
-  line-height: 1.65;
+  font-size: 0.95rem;
+  line-height: 1.7;
   color: var(--color-text);
   background: var(--color-base);
   -webkit-font-smoothing: antialiased;
@@ -49,26 +70,33 @@ svg {
 
 a {
   color: inherit;
-  text-decoration-color: var(--color-border);
+}
+
+/* Links in running text are in the accent, underlined only on hover, as in Material. */
+.doc a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.doc a:hover {
+  text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
-a:hover {
-  text-decoration-color: var(--color-accent);
-}
-
-/* Documentation headings stay in the sans; the mono is kept for code, paths and labels. */
+/* Light headings, in the sans; the mono is kept for code, paths and commits. */
 h1,
 h2,
 h3 {
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 h1 {
   font-size: var(--size-2xl);
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 h2 {
@@ -85,10 +113,10 @@ code {
 }
 
 :not(pre) > code {
-  padding: 0.05em 0.3em;
+  padding: 0.1em 0.35em;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 3px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
 }
 
 ::selection {
@@ -109,10 +137,7 @@ code {
   margin-top: 2rem;
 }
 
-.doc h2 {
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--color-border);
-}
+
 
 .doc ul,
 .doc ol {
@@ -139,16 +164,16 @@ code {
   color: var(--color-muted);
 }
 
-/* Small mono labels: a module's classes, a commit's type. */
+/* Small labels: a module's classes, a commit's type. */
 .tag {
   display: inline-block;
-  padding: 0 0.35rem;
-  border: 1px solid var(--color-border);
-  border-radius: 3px;
-  font-family: var(--font-mono);
+  padding: 0 0.45rem;
+  border-radius: 999px;
   font-size: var(--size-xs);
-  line-height: 1.6;
-  color: var(--color-muted);
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
   white-space: nowrap;
 }
 
@@ -168,11 +193,8 @@ code {
 }
 
 .table thead th {
-  font-family: var(--font-mono);
-  font-size: var(--size-xs);
-  font-weight: 400;
-  color: var(--color-muted);
-  background: var(--color-surface);
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-border);
 }
 
 .table tbody tr:hover {
@@ -180,7 +202,6 @@ code {
 }
 
 .table td:first-child a {
-  font-family: var(--font-mono);
   color: var(--color-accent);
   text-decoration: none;
 }
@@ -193,7 +214,7 @@ code {
   overflow-x: auto;
 }
 
-/* Solid paper box for interface controls. */
+/* Controls on the header: bare, in the header's ink, with a faint fill on hover. */
 .control {
   display: inline-flex;
   flex-shrink: 0;
@@ -201,24 +222,20 @@ code {
   justify-content: center;
   appearance: none;
   padding: 0.25rem 0.5rem;
-  background: var(--color-base);
-  border: 1px solid var(--color-border);
-  border-radius: 3px;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
   font: inherit;
   font-size: var(--size-sm);
-  color: var(--color-muted);
+  color: inherit;
   cursor: pointer;
-  transition:
-    background 250ms,
-    color 250ms,
-    border-color 250ms;
+  transition: background 200ms;
 }
 
 .control:hover,
 .control:focus-visible {
-  background: var(--color-surface);
-  color: var(--color-text);
-  border-color: var(--color-accent);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  outline: none;
 }
 
 /* The theme lands at once, rather than every themed transition running its own course. */
@@ -233,22 +250,68 @@ code {
 .astro-code,
 .astro-code span {
   color: var(--shiki-light);
-  background-color: var(--shiki-light-bg);
 }
 
 :root[data-theme="dark"] .astro-code,
 :root[data-theme="dark"] .astro-code span {
   color: var(--shiki-dark);
-  background-color: var(--shiki-dark-bg);
 }
 
+/* Catppuccin's own Shiki themes, as in the editor, on the page's surface rather than the theme's background. */
 .astro-code {
   padding: 0.9rem 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 3px;
+  background-color: var(--color-surface) !important;
+  border-radius: var(--radius);
   overflow-x: auto;
-  font-size: var(--size-sm);
-  line-height: 1.5;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+/* The button that copies a block, shown when the block is hovered. */
+.code {
+  position: relative;
+}
+
+.copy {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--color-muted);
+  background: var(--color-surface);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity 150ms,
+    color 150ms;
+}
+
+.code:hover .copy,
+.copy:focus-visible {
+  opacity: 1;
+}
+
+.copy:hover,
+.copy[data-copied] {
+  color: var(--color-accent);
+}
+
+/* Notes in the spec, written as blockquotes that start with a bold word, drawn as Material's admonitions. */
+.doc blockquote {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--color-accent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+}
+
+.doc blockquote > * + * {
+  margin-top: 0.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

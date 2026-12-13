@@ -1,6 +1,5 @@
 ---
 import { Code } from "astro:components";
-import { shikiThemes } from "@mariovagomarzal/lattice/palette/shiki";
 
 interface Props {
   code: string;
@@ -13,6 +12,6 @@ const { code, lang = "bash" } = Astro.props;
 <Code
   code={code.trim()}
   lang={lang}
-  themes={{ light: shikiThemes.light, dark: shikiThemes.dark }}
+  themes={{ light: "catppuccin-latte", dark: "catppuccin-mocha" }}
   defaultColor={false}
 />

@@ -55,7 +55,7 @@ const holdsHere = (items: { href: string }[]) => items.some((item) => isHere(her
 
 <style>
   aside {
-    background: var(--color-surface);
+    background: var(--color-base);
     overflow-y: auto;
   }
 
@@ -71,13 +71,11 @@ const holdsHere = (items: { href: string }[]) => items.some((item) => isHere(her
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.35rem 0.5rem;
-    border-radius: 3px;
-    font-family: var(--font-mono);
-    font-size: var(--size-xs);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-muted);
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--radius);
+    font-size: var(--size-sm);
+    font-weight: 600;
+    color: var(--color-text);
     cursor: pointer;
     list-style: none;
   }
@@ -86,46 +84,48 @@ const holdsHere = (items: { href: string }[]) => items.some((item) => isHere(her
     display: none;
   }
 
+  /* A chevron that turns down when the section opens. */
   summary::after {
-    content: "+";
-    font-size: var(--size-sm);
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-right: 0.2rem;
+    border-right: 1.5px solid var(--color-muted);
+    border-bottom: 1.5px solid var(--color-muted);
+    transform: rotate(-45deg);
+    transition: transform 150ms;
   }
 
   details[open] > summary::after {
-    content: "−";
+    transform: rotate(45deg);
   }
 
   summary:hover {
-    color: var(--color-text);
-    background: var(--color-base);
+    color: var(--color-accent);
   }
 
   ul {
     list-style: none;
-    margin: 0.25rem 0 0 0.5rem;
+    margin: 0.15rem 0 0;
     padding: 0;
-    border-left: 1px solid var(--color-border);
   }
 
   a {
     display: block;
-    margin-left: -1px;
-    padding: 0.2rem 0.75rem;
-    border-left: 2px solid transparent;
+    padding: 0.2rem 0.5rem 0.2rem 1.25rem;
+    border-radius: var(--radius);
     font-size: var(--size-sm);
     color: var(--color-muted);
     text-decoration: none;
   }
 
   a:hover {
-    color: var(--color-text);
+    color: var(--color-accent);
   }
 
   a[aria-current="page"] {
-    color: var(--color-text);
+    color: var(--color-accent);
     font-weight: 500;
-    background: var(--color-base);
-    border-left-color: var(--color-accent);
   }
 
   /* On a narrow screen the sidebar is a drawer over the page, opened from the top bar. */

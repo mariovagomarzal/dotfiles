@@ -38,7 +38,7 @@ const [latest] = commits;
     padding: 0.6rem 0.9rem;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 3px;
+    border-radius: var(--radius);
     font-size: var(--size-sm);
     cursor: pointer;
     list-style: none;
@@ -53,8 +53,8 @@ const [latest] = commits;
   }
 
   .count {
-    font-family: var(--font-mono);
-    font-size: var(--size-xs);
+    font-size: var(--size-sm);
+    font-weight: 600;
   }
 
   .latest {
@@ -64,8 +64,7 @@ const [latest] = commits;
 
   .toggle::after {
     content: "Show all";
-    font-family: var(--font-mono);
-    font-size: var(--size-xs);
+    font-size: var(--size-sm);
     color: var(--color-accent);
   }
 

@@ -1,6 +1,5 @@
 ---
 import { Font } from "astro:assets";
-import { logoPresets, logoSvg } from "@mariovagomarzal/lattice/logo";
 import Pager from "../components/Pager.astro";
 import Search from "../components/Search.astro";
 import Sidebar from "../components/Sidebar.astro";
@@ -20,8 +19,8 @@ interface Props {
 
 const { title, description, trail = [], headings = [] } = Astro.props;
 
-// The mark beside the name, inked by the page so it follows the theme like any other text.
-const mark = logoSvg({ ...logoPresets.inline, ink: "currentColor" });
+// The repository, as Material shows it in the header: its icon and its name.
+const repo = new URL(github).pathname.slice(1);
 ---
 
 <!doctype html>
@@ -39,21 +38,32 @@ const mark = logoSvg({ ...logoPresets.inline, ink: "currentColor" });
     </script>
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-mono" preload />
-    <title>{title === "dotfiles" ? "dotfiles" : `${title} · dotfiles`}</title>
+    <title>{title === "dotfiles" ? "dotfiles" : `${title} | dotfiles`}</title>
   </head>
   <body>
     <header class="topbar">
-      <button class="control menu" type="button" data-nav-toggle aria-controls="sidebar" aria-expanded="false">
-        menu
+      <button
+        class="control menu"
+        type="button"
+        data-nav-toggle
+        aria-controls="sidebar"
+        aria-expanded="false"
+        aria-label="Menu"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
       </button>
-      <a href={path("/")} class="home" aria-label="dotfiles, home">
-        <span class="mark" set:html={mark} />
-        <span>dotfiles</span>
-      </a>
+      <a href={path("/")} class="home">dotfiles</a>
       <span class="spacer"></span>
       <Search />
-      <a class="control" href={github}>github</a>
       <ThemeToggle />
+      <a class="repo" href={github}>
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
+        </svg>
+        <span>{repo}</span>
+      </a>
     </header>
 
     <div class="shell">
@@ -89,22 +99,39 @@ const mark = logoSvg({ ...logoPresets.inline, ink: "currentColor" });
         gap: 0.75rem;
         height: var(--bar);
         padding-inline: 1.25rem;
-        background: var(--color-base);
-        border-bottom: 1px solid var(--color-border);
+        color: var(--color-on-header);
+        background: var(--color-header);
+        box-shadow:
+          0 0 0.2rem rgb(0 0 0 / 0.1),
+          0 0.2rem 0.4rem rgb(0 0 0 / 0.2);
       }
 
       .home {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-family: var(--font-mono);
-        font-weight: 700;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
         text-decoration: none;
       }
 
-      .mark :global(svg) {
-        width: 1.5rem;
-        height: 1.5rem;
+      /* The repository, at the end of the header, as in Material. */
+      .repo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-left: 0.5rem;
+        font-size: var(--size-sm);
+        text-decoration: none;
+        opacity: 0.9;
+      }
+
+      .repo:hover {
+        opacity: 1;
+      }
+
+      @media (max-width: 40rem) {
+        .repo span {
+          display: none;
+        }
       }
 
       .spacer {
@@ -112,9 +139,10 @@ const mark = logoSvg({ ...logoPresets.inline, ink: "currentColor" });
       }
 
       .menu {
-        height: 2rem;
-        font-family: var(--font-mono);
-        font-size: var(--size-xs);
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0;
+        margin-left: -0.5rem;
       }
 
       @media (min-width: 60rem) {
@@ -124,10 +152,8 @@ const mark = logoSvg({ ...logoPresets.inline, ink: "currentColor" });
       }
 
       .topbar .control {
-        font-family: var(--font-mono);
-        font-size: var(--size-xs);
         text-decoration: none;
-        height: 2rem;
+        height: 2.25rem;
       }
 
       .shell {
@@ -164,8 +190,7 @@ const mark = logoSvg({ ...logoPresets.inline, ink: "currentColor" });
         flex-wrap: wrap;
         gap: 0.4rem;
         margin-bottom: 1rem;
-        font-family: var(--font-mono);
-        font-size: var(--size-xs);
+        font-size: var(--size-sm);
         color: var(--color-muted);
       }
 
@@ -179,6 +204,31 @@ const mark = logoSvg({ ...logoPresets.inline, ink: "currentColor" });
     </style>
 
     <script>
+      // A button on every block of code that copies it, as in Material.
+      const copyIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
+      const doneIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>`;
+      document.querySelectorAll<HTMLPreElement>("pre.astro-code").forEach((pre) => {
+        const wrap = document.createElement("div");
+        wrap.className = "code";
+        pre.replaceWith(wrap);
+        wrap.append(pre);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "copy";
+        button.setAttribute("aria-label", "Copy to clipboard");
+        button.innerHTML = copyIcon;
+        button.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ""));
+          button.dataset.copied = "";
+          button.innerHTML = doneIcon;
+          setTimeout(() => {
+            delete button.dataset.copied;
+            button.innerHTML = copyIcon;
+          }, 1500);
+        });
+        wrap.append(button);
+      });
+
       // The drawer that holds the sidebar on a narrow screen: opened from the top bar, closed by choosing a page,
       // tapping beside it, pressing Escape, or widening the window past the point where the sidebar has its own column.
       const root = document.documentElement;
