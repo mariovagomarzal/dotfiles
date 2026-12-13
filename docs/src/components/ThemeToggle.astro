@@ -2,8 +2,8 @@
 // Each icon shows the current theme, like a switch.
 const icon = {
   viewBox: "0 0 24 24",
-  width: 22,
-  height: 22,
+  width: 20,
+  height: 20,
   fill: "none",
   stroke: "currentColor",
   "stroke-width": 1.6,
@@ -13,7 +13,7 @@ const icon = {
 };
 ---
 
-<button class="control" type="button" data-theme-toggle aria-label="Switch polarity">
+<button class="control" type="button" data-theme-toggle aria-label="Switch theme">
   <svg class="sun" {...icon}>
     <circle cx="12" cy="12" r="5"></circle>
     <path d="M12 1v2M12 21v2M1 12h2M21 12h2"></path>
@@ -45,8 +45,8 @@ const icon = {
 <style>
   /* Square whichever icon is showing, since the two differ in width. */
   button {
-    width: 2rem;
-    height: 2rem;
+    width: 2.25rem;
+    height: 2.25rem;
     padding: 0;
   }
 

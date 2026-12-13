@@ -33,7 +33,7 @@ const headings = [
         <div>
           <dt>latest release</dt>
           <dd>
-            <a href={path("/changelog")}>{latest.title}</a> <span class="muted">· {latest.date}</span>
+            <a href={path("/changelog")}>{latest.title}</a> <span class="muted">{latest.date}</span>
           </dd>
         </div>
       )
@@ -91,9 +91,8 @@ const headings = [
 
   .glance div {
     padding: 0.75rem 1rem;
-    background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 3px;
+    border-radius: var(--radius);
   }
 
   .glance div:last-child {
@@ -101,18 +100,33 @@ const headings = [
   }
 
   dt {
-    font-family: var(--font-mono);
-    font-size: var(--size-xs);
+    font-size: var(--size-sm);
     color: var(--color-muted);
+  }
+
+  /* The figure first and large, its label under it, as a card of statistics. */
+  .glance div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
   }
 
   dd {
     margin: 0;
-    font-size: var(--size-lg);
-    font-weight: 500;
+    font-size: var(--size-2xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
 
   .glance div:last-child dd {
     font-size: var(--size-base);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .glance .muted {
+    margin-left: 0.4rem;
+    font-weight: 400;
   }
 </style>
