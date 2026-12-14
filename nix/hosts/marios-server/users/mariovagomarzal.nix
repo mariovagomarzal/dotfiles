@@ -27,5 +27,9 @@
     catppuccin.home-linux
     home-manager.home-linux
     hyprland.home-linux
+    hyprlock.home-linux
+    mako.home-linux
+    swaybg.home-linux
+    waybar.home-linux
   ];
 }
