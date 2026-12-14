@@ -53,27 +53,67 @@ func newApplyCmd(use string, m manager) *cobra.Command {
 	return cmd
 }
 
+// managers are the tools `switch` can apply a machine with, by the name of the command that runs each one.
+var managers = map[string]manager{"darwin": darwinManager, "nixos": nixosManager, "home": homeManager}
+
 // The switch command applies the machine with whichever tool manages it, so the same command works on every machine.
 func newSwitchCmd() *cobra.Command {
 	var noSudo bool
+	var with string
 	cmd := &cobra.Command{
 		Use:   "switch [target]",
 		Short: "Apply this machine's configuration",
-		Long: "Apply a configuration from the repository with the tool that manages this machine: nix-darwin on macOS,\n" +
-			"NixOS on NixOS, and home-manager anywhere else. The target is a host, or user@host for home-manager.",
+		Long: "Apply a configuration from the repository with the tool that manages this machine. The tool is the one\n" +
+			"given with --manager, or else `switch.manager` in the configuration file or $DOTFILES_SWITCH_MANAGER, or else\n" +
+			"the one the machine runs: nix-darwin on macOS, NixOS on NixOS, and home-manager anywhere else. The target is\n" +
+			"a host, or user@host for home-manager.",
+		Example: `  dotfiles switch
+  dotfiles switch --manager home`,
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(_ *cobra.Command, args []string) error {
-			return apply(current(), args, !noSudo)
+			m, err := chosen(with)
+			if err != nil {
+				return err
+			}
+			return apply(m, args, !noSudo)
 		},
 		ValidArgsFunction: func(_ *cobra.Command, args []string, _ string) ([]string, cobra.ShellCompDirective) {
 			if len(args) > 0 {
 				return nil, cobra.ShellCompDirectiveNoFileComp
 			}
-			return targets(current()), cobra.ShellCompDirectiveNoFileComp
+			m, err := chosen(with)
+			if err != nil {
+				return nil, cobra.ShellCompDirectiveNoFileComp
+			}
+			return targets(m), cobra.ShellCompDirectiveNoFileComp
 		},
 	}
 	cmd.Flags().BoolVar(&noSudo, "no-sudo", false, "run without sudo, such as when already root")
+	cmd.Flags().StringVar(&with, "manager", "", "tool to apply with: darwin, nixos or home (default from the configuration, or the machine's)")
+	cmd.RegisterFlagCompletionFunc("manager", func(*cobra.Command, []string, string) ([]string, cobra.ShellCompDirective) {
+		return []string{"darwin", "nixos", "home"}, cobra.ShellCompDirectiveNoFileComp
+	})
 	return cmd
+}
+
+// chosen is the manager named by the flag, or else by the configuration, or else the one this machine runs.
+func chosen(flag string) (manager, error) {
+	name := flag
+	if name == "" {
+		cfg, err := loadConfig()
+		if err != nil {
+			return manager{}, err
+		}
+		name = cfg.Switch.Manager
+	}
+	if name == "" {
+		return current(), nil
+	}
+	m, ok := managers[name]
+	if !ok {
+		return manager{}, fmt.Errorf("unknown manager %q: use darwin, nixos or home", name)
+	}
+	return m, nil
 }
 
 // current finds the tool that manages this machine.

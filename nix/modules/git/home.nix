@@ -2,8 +2,8 @@
 Git with SSH-signed tags, short aliases and global ignores for macOS and
 iCloud files.
 
-Signing uses the public key from the `ssh` module, with the private key
-served by KeePassXC's agent, and GitHub is reached over SSH rather than HTTPS.
+Signing uses the key from the `ssh` module, and every public key there can
+verify signatures. GitHub is reached over SSH rather than HTTPS.
 */
 {
   config,
@@ -11,7 +11,6 @@ served by KeePassXC's agent, and GitHub is reached over SSH rather than HTTPS.
   ...
 }: let
   email = "mariovagomarzal@gmail.com";
-  publicKey = config.home.file.".ssh/mariovagomarzal.pub".text;
 in {
   programs.git = {
     enable = true;
@@ -29,9 +28,9 @@ in {
       # Empty resets the helper list, including the osxkeychain helper that nixpkgs' git sets system-wide: GitHub is
       # reached over SSH, so no HTTPS credentials are stored.
       credential.helper = "";
-      user.signingkey = "key::${lib.trim publicKey}";
+      user.signingkey = config.programs.ssh.key;
 
-      # All of GitHub, so pushing works in any repository I can write to. Cloning needs the agent unlocked too.
+      # All of GitHub, so pushing works in any repository I can write to. Cloning needs the SSH key too.
       url."git@github.com:".insteadOf = "https://github.com/";
 
       init = {
@@ -112,5 +111,6 @@ in {
   };
 
   # Lets `git verify-tag` and `git log --show-signature` check signatures locally.
-  xdg.configFile."git/allowed_signers".text = "${email} namespaces=\"git\" ${publicKey}";
+  xdg.configFile."git/allowed_signers".text =
+    lib.concatMapStrings (key: "${email} namespaces=\"git\" ${key}\n") (lib.attrValues config.programs.ssh.publicKeys);
 }

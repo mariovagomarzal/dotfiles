@@ -4,6 +4,8 @@ the shorter name `dt` too.
 
 The settings are written to `$XDG_CONFIG_HOME/dotfiles/config.toml`. The shell
 integration is what makes `dotfiles cd` change the shell's directory.
+`switch.manager` makes `dotfiles switch` apply the machine with that tool instead
+of finding it from the machine, for a home-manager home on NixOS, for example.
 */
 {
   config,
@@ -36,6 +38,13 @@ in {
       description = "Configuration written to `$XDG_CONFIG_HOME/dotfiles/config.toml`.";
     };
 
+    switch.manager = lib.mkOption {
+      type = lib.types.nullOr (lib.types.enum ["darwin" "nixos" "home"]);
+      default = null;
+      example = "home";
+      description = "The tool `dotfiles switch` applies this machine with: nix-darwin, NixOS or home-manager.";
+    };
+
     alias = lib.mkOption {
       type = lib.types.nullOr lib.types.str;
       default = null;
@@ -54,6 +63,10 @@ in {
 
     (lib.mkIf cfg.enable {
       home.packages = [cfg.package];
+
+      programs.dotfiles.settings = lib.mkIf (cfg.switch.manager != null) {
+        switch.manager = cfg.switch.manager;
+      };
 
       xdg.configFile."dotfiles/config.toml" = lib.mkIf (cfg.settings != {}) {
         source = toml.generate "dotfiles-config.toml" cfg.settings;

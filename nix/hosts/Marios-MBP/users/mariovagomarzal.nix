@@ -1,7 +1,16 @@
 {flake, ...}: {
   home.stateVersion = "25.05";
 
-  programs.dotfiles.settings.path = "~/Projects/mariovagomarzal/dotfiles";
+  # The server, over WireGuard: its address in the tunnel works on any network.
+  programs.ssh.settings."marios-server" = {
+    HostName = "10.100.0.1";
+    User = "mariovagomarzal";
+  };
+
+  programs.dotfiles = {
+    settings.path = "~/Projects/mariovagomarzal/dotfiles";
+    switch.manager = "darwin";
+  };
 
   imports = with flake.modules; [
     bat.home

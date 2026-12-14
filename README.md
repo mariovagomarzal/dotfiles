@@ -20,6 +20,7 @@
 - [📖 About this repository](#about-this-repository)
 - [🚀 Setup](#setup)
   - [Mario's MacBook Pro](#marios-macbook-pro-marios-mbp)
+  - [Mario's server](#marios-server-marios-server)
 - [👨‍💻 Development](#development)
 
 ## About this repository
@@ -82,6 +83,32 @@ From now on, the machine is updated with:
 sudo darwin-rebuild switch --flake .
 ```
 
+### Mario's server (marios-server)
+
+The server's system, including its users, login shell and desktop, is
+configured in [marios-server][marios-server]; this repository only holds the
+home of `mariovagomarzal`, applied with home-manager on its own.
+
+1. __Clone the repository__ into `~/Projects/mariovagomarzal/dotfiles`:
+
+    ```bash
+    git clone https://github.com/mariovagomarzal/dotfiles.git ~/Projects/mariovagomarzal/dotfiles
+    cd ~/Projects/mariovagomarzal/dotfiles
+    ```
+
+2. __Set up the home__: The first time, home-manager is run from its flake.
+  Files already in the home are kept with a `.backup` extension.
+
+    ```bash
+    nix run home-manager -- switch --flake '.#mariovagomarzal@marios-server' -b backup
+    ```
+
+From now on, the home is updated with:
+
+```bash
+dotfiles switch
+```
+
 ## Development
 
 The flake defines a development shell; entering it installs the git hooks that
@@ -108,3 +135,4 @@ commands and conventions are described in the [spec][spec].
 [spec]: https://dotfiles.mariovagomarzal.com/spec/overview
 [secrets]: https://dotfiles.mariovagomarzal.com/spec/secrets#boundaries
 [download-nix]: https://nixos.org/download
+[marios-server]: https://github.com/mariovagomarzal/marios-server

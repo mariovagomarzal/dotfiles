@@ -129,8 +129,12 @@ and passed to the site as JSON.
   userOf = cfg: user: cfg.options.home-manager.users.valueMeta.attrs.${user}.configuration;
 
   # Homes of machines managed by home-manager alone, which can be any platform, are evaluated for the system building
-  # the site.
+  # the site. A home whose modules do not support that platform fails its checks there and gives no facts.
   homeOf = user: host: flake.legacyPackages.${system}.homeConfigurations."${user}@${host}";
+  homeOnlyFacts = user: host: let
+    home = builtins.tryEval (homeOf user host);
+  in
+    lib.optionals home.success (homeFacts home.value);
 
   # Machines with a system configuration, and the file that defines each kind.
   systemHosts =
@@ -186,7 +190,7 @@ and passed to the site as JSON.
       (builtins.attrNames (h.cfg.config.home-manager.users or {})))
     systemHosts
     ++ lib.concatLists (lib.mapAttrsToList (host: homes:
-      lib.concatMap (h: homeFacts (homeOf h.user host)) homes)
+      lib.concatMap (h: homeOnlyFacts h.user host) homes)
     homeOnly);
 
   modules = builtins.foldl' (acc: f: let

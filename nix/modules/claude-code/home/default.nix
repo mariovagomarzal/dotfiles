@@ -1,8 +1,15 @@
 /**
 Claude Code with a custom status line and no attribution in commits or pull
 requests.
+
+The status line runs with Python from home-manager, so it does not depend on a
+Python installed on the machine.
 */
-_: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   programs.claude-code = {
     enable = true;
 
@@ -13,7 +20,7 @@ _: {
 
     settings = {
       statusLine = {
-        command = ./statusline.py;
+        command = "${lib.getExe pkgs.python3} ${./statusline.py}";
         type = "command";
         padding = 0;
       };

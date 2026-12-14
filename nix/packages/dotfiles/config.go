@@ -16,6 +16,13 @@ type Config struct {
 	Path     string            `toml:"path"`
 	Agent    string            `toml:"agent"`
 	Commands map[string]string `toml:"commands"`
+	Switch   SwitchConfig      `toml:"switch"`
+}
+
+// SwitchConfig says how `switch` applies this machine.
+type SwitchConfig struct {
+	// Manager is darwin, nixos or home; empty lets `switch` find it from the machine.
+	Manager string `toml:"manager"`
 }
 
 // configFile follows the XDG base directory specification.
@@ -47,12 +54,16 @@ func loadConfig() (Config, error) {
 	for name, command := range file.Commands {
 		cfg.Commands[name] = command
 	}
+	cfg.Switch = file.Switch
 
 	if v := os.Getenv("DOTFILES_PATH"); v != "" {
 		cfg.Path = v
 	}
 	if v := os.Getenv("DOTFILES_AGENT"); v != "" {
 		cfg.Agent = v
+	}
+	if v := os.Getenv("DOTFILES_SWITCH_MANAGER"); v != "" {
+		cfg.Switch.Manager = v
 	}
 	for _, name := range []string{"claude", "codex", "opencode"} {
 		if v := os.Getenv("DOTFILES_" + strings.ToUpper(name)); v != "" {
