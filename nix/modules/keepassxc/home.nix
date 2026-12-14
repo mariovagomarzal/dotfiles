@@ -3,6 +3,10 @@ KeePassXC as the vault for critical credentials, with its SSH agent enabled, so
 SSH keys are served from the database instead of files. Closing its window
 keeps it in the menu bar.
 
+The `ssh` module's key points at the public half of the vault's key, kept in
+`~/.ssh/mariovagomarzal.pub`, so SSH and Git pick the matching key from the
+agent.
+
 There is no browser integration: everyday passwords live in the browser's
 password manager, and entries here are copied by hand.
 
@@ -13,6 +17,9 @@ access error for it at startup; preferences are changed here, not in its
 settings window.
 */
 {config, ...}: {
+  programs.ssh.key = "${config.home.homeDirectory}/.ssh/mariovagomarzal.pub";
+  home.file.".ssh/mariovagomarzal.pub".text = "${config.programs.ssh.publicKeys.keepassxc}\n";
+
   programs.keepassxc = {
     enable = true;
     settings = {
