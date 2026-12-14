@@ -47,6 +47,7 @@
     tailscale.darwin
     telegram.darwin
     vesktop.darwin
+    wireguard.darwin
     xcode.darwin
     packages.darwin
   ];
