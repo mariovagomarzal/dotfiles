@@ -1,7 +1,10 @@
 {flake, ...}: {
   home.stateVersion = "25.05";
 
-  programs.dotfiles.settings.path = "~/Projects/mariovagomarzal/dotfiles";
+  programs.dotfiles = {
+    settings.path = "~/Projects/mariovagomarzal/dotfiles";
+    switch.manager = "darwin";
+  };
 
   imports = with flake.modules; [
     bat.home
