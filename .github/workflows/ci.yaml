@@ -90,6 +90,8 @@ jobs:
       - uses: cachix/install-nix-action@v31
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check the types of the documentation site
+        run: nix run .#dotfiles-docs -- check
       - name: Build the documentation site
         run: nix run .#dotfiles-docs -- build
       - if: github.event_name == 'push'
