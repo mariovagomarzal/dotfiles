@@ -96,12 +96,12 @@ and passed to the site as JSON.
     imported = (import file {inherit flake;}).imports or [];
   in
     builtins.filter (x: x != null) (map (m: let
-      l = locate (m._file or m);
-    in
-      if l == null
-      then null
-      else id l)
-    imported);
+        l = locate (m._file or m);
+      in
+        if l == null
+        then null
+        else id l)
+      imported);
 
   # Facts from a system configuration; Homebrew only exists in nix-darwin.
   systemFacts = cfg:
@@ -190,18 +190,19 @@ and passed to the site as JSON.
       (builtins.attrNames (h.cfg.config.home-manager.users or {})))
     systemHosts
     ++ lib.concatLists (lib.mapAttrsToList (host: homes:
-      lib.concatMap (h: homeOnlyFacts h.user host) homes)
-    homeOnly);
+        lib.concatMap (h: homeOnlyFacts h.user host) homes)
+      homeOnly);
 
-  modules = builtins.foldl' (acc: f: let
-    entry = acc.${f.id} or {};
-    fields = builtins.removeAttrs f ["id"];
-  in
-    acc
-    // {
-      ${f.id} = entry // lib.mapAttrs (k: v: lib.unique ((entry.${k} or []) ++ v)) fields;
-    }) {}
-  allFacts;
+  modules =
+    builtins.foldl' (acc: f: let
+      entry = acc.${f.id} or {};
+      fields = builtins.removeAttrs f ["id"];
+    in
+      acc
+      // {
+        ${f.id} = entry // lib.mapAttrs (k: v: lib.unique ((entry.${k} or []) ++ v)) fields;
+      }) {}
+    allFacts;
   data = pkgs.writeText "dotfiles-docs.json" (builtins.toJSON {inherit hosts modules;});
 in
   pkgs.writeShellApplication {
