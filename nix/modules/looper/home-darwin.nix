@@ -4,10 +4,11 @@ at login.
 
 Looper tiles windows by default; a rule for every new window makes them float instead. A window tiles only when it is
 toggled to it, and the bindings of the default config that rearrange tiled windows are left out but the toggle between
-tiles and an accordion. The wheel, on Fn, places the window under the pointer like Loop's radial menu: a half towards
-each side, a quarter towards each corner and the whole screen in the center, or a centered 60% of it with a click.
-Loop cycled a side through its half, third and two thirds; Looper has no cycles, so the third and the two thirds are a
-left and a right click instead of the release. Its accent is the catppuccin one.
+tiles and an accordion. The modifier with Enter opens a Ghostty window, as Super with Enter does on Hyprland. The wheel,
+on Fn, places the window under the pointer like Loop's radial menu: a half towards each side, a quarter towards each
+corner and the whole screen in the center, or a centered 60% of it with a click. Loop cycled a side through its half,
+third and two thirds; Looper has no cycles, so the third and the two thirds are a left and a right click instead of the
+release. Its accent is the catppuccin one.
 
 Workspaces are not persistent, so an empty one disappears when left: three-finger swipes go through the workspaces in
 use, and the menu bar lists only those. With the modifier held, they go through the windows of an accordion instead.
@@ -45,6 +46,15 @@ cask installs, so a Mac managed by home-manager alone gets the file but no reloa
     right-click = place twoThirds;
   };
 
+  # A new window when Ghostty is running; otherwise Ghostty starts, which opens its first one.
+  openTerminal = lib.concatStringsSep " " [
+    "exec-and-forget osascript"
+    "-e 'if application \"Ghostty\" is running then'"
+    "-e 'tell application \"Ghostty\" to new window'"
+    "-e 'end if'"
+    "-e 'tell application \"Ghostty\" to activate'"
+  ];
+
   inherit (config.catppuccin) accent flavor sources;
   palette = (lib.importJSON "${sources.palette}/palette.json").${flavor}.colors;
 
@@ -75,6 +85,9 @@ cask installs, so a Mac managed by home-manager alone gets the file but no reloa
         "${mod}-tab" = "workspace-back-and-forth";
         "${mod}-shift-tab" = "move-node-to-monitor --wrap-around next";
         "${mod}-shift-semicolon" = "mode service";
+      }
+      // lib.optionalAttrs config.programs.ghostty.enable {
+        "${mod}-enter" = openTerminal;
       }
       // bindPerWorkspace "${mod}-" "workspace"
       // bindPerWorkspace "${mod}-shift-" "move-node-to-workspace";
