@@ -15,7 +15,8 @@
 
   inherit (config.catppuccin) sources;
   cfg = config.catppuccin.herdr-app;
-  enable = config.catppuccin.enable && cfg.enable && config.programs.herdr-app.enable;
+  enable = config.catppuccin.enable && cfg.enable && config.programs.herdr.desktop.enable;
+  json = pkgs.formats.json {};
 
   themeName = "catppuccin-${cfg.flavor}";
   palette = (lib.importJSON "${sources.palette}/palette.json").${cfg.flavor}.colors;
@@ -26,34 +27,33 @@ in {
   };
 
   config = lib.mkIf enable {
-    programs.herdr-app = {
-      settings.theme = themeName;
+    programs.herdr.desktop.settings.theme = themeName;
 
-      themes.${themeName} = {
-        background = palette.base.hex;
-        foreground = palette.text.hex;
-        selection = palette.surface0.hex;
-        cursor = palette.rosewater.hex;
-        ansi = map (name: palette.${name}.hex) [
-          "surface1"
-          "red"
-          "green"
-          "yellow"
-          "blue"
-          "pink"
-          "teal"
-          "subtext0"
-          "surface2"
-          "red"
-          "green"
-          "yellow"
-          "blue"
-          "pink"
-          "teal"
-          "subtext1"
-        ];
-        colors.accent = palette.${cfg.accent}.hex;
-      };
+    # home-manager's module has no option for the app's themes.
+    xdg.configFile."herdr-app/themes/${themeName}.json".source = json.generate "herdr-app-theme-${themeName}.json" {
+      background = palette.base.hex;
+      foreground = palette.text.hex;
+      selection = palette.surface0.hex;
+      cursor = palette.rosewater.hex;
+      ansi = map (name: palette.${name}.hex) [
+        "surface1"
+        "red"
+        "green"
+        "yellow"
+        "blue"
+        "pink"
+        "teal"
+        "subtext0"
+        "surface2"
+        "red"
+        "green"
+        "yellow"
+        "blue"
+        "pink"
+        "teal"
+        "subtext1"
+      ];
+      colors.accent = palette.${cfg.accent}.hex;
     };
   };
 }
