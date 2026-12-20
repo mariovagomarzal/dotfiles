@@ -21,6 +21,7 @@
     lazygit.home
     lsd.home
     neovim.home
+    server.home
     ssh.home
     starship.home
     zoxide.home

@@ -2,8 +2,9 @@
 Nix settings: flakes, trusted users, a GitHub token, and weekly garbage
 collection and store optimisation on Sundays at 15:00.
 
-The token, read-only and for public repositories, lifts GitHub's API rate
-limit when Nix fetches flake inputs. Fetching runs in the user's own `nix`
+The token, fine-grained and read-only, reads the owner's private repositories,
+such as the server's, which the `server` module imports, and lifts GitHub's API
+rate limit when Nix fetches flake inputs. Fetching runs in the user's own `nix`
 process, so the rendered `access-tokens` line belongs to the primary user.
 */
 {config, ...}: {

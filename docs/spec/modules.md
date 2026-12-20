@@ -21,7 +21,10 @@ instead of a single file.
 `home-linux.nix` serves NixOS and any other Linux distribution managed by home-manager alone; what only NixOS has goes
 in `nixos.nix`.
 
-Blueprint exposes each file as `flake.modules.<module>.<class>`. A setting that only exists on one platform goes in that
+Blueprint exposes each file as `flake.modules.<module>.<class>`. The module of a command this repository builds, such
+as `dotfiles`, is written as a function of Blueprint's `flake` that returns the module, so that `flake` names this
+repository wherever the module is imported, and its options are set with `lib.mkDefault` where the module turns itself
+on; other repositories can import it as they would any external module, as `server` comes from the server's. A setting that only exists on one platform goes in that
 platform's file rather than behind a condition. A feature's platform files are written with it, even before a machine of
 that platform exists, but nothing evaluates them until a host imports them.
 

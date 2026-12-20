@@ -7,11 +7,10 @@ integration is what makes `dotfiles cd` change the shell's directory.
 `switch.manager` makes `dotfiles switch` apply the machine with that tool instead
 of finding it from the machine, for a home-manager home on NixOS, for example.
 */
-{
+{flake, ...}: {
   config,
   lib,
   pkgs,
-  perSystem,
   ...
 }: let
   cfg = config.programs.dotfiles;
@@ -23,8 +22,8 @@ in {
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = perSystem.self.dotfiles;
-      defaultText = lib.literalExpression "perSystem.self.dotfiles";
+      default = flake.packages.${pkgs.stdenv.hostPlatform.system}.dotfiles;
+      defaultText = lib.literalExpression "dotfiles.packages.\${system}.dotfiles";
       description = "The dotfiles command, built from this repository.";
     };
 
@@ -56,8 +55,8 @@ in {
   config = lib.mkMerge [
     {
       programs.dotfiles = {
-        enable = true;
-        alias = "dt";
+        enable = lib.mkDefault true;
+        alias = lib.mkDefault "dt";
       };
     }
 
