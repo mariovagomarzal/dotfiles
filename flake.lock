@@ -352,11 +352,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797788458,
-        "narHash": "sha256-oQYEwrEZ5AT87yR3lwKUM9Bj0V4R7di9HfGYY/Y48GM=",
+        "lastModified": 1797790986,
+        "narHash": "sha256-8EVk+7FD66b7zqzgBGdF/rDCaY69OFvjO/R+HJGnPdQ=",
         "owner": "mariovagomarzal",
         "repo": "marios-server",
-        "rev": "2203cfcd1dc8b7bbc80624ba430dab82c39862cf",
+        "rev": "7bcbf24882417de04c2b99f09cbd0e122f8dbd6d",
         "type": "github"
       },
       "original": {
