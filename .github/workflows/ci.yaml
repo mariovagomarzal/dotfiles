@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
         with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          github_access_token: ${{ secrets.PRIVATE_REPOSITORIES_TOKEN }}
       - name: Find the current system
         run: echo "SYSTEM=$(nix eval --impure --raw --expr builtins.currentSystem)" >> "$GITHUB_ENV"
       # Some modules read files from derivations while evaluating, which `--no-build` refuses to build, so every check is
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v31
         with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          github_access_token: ${{ secrets.PRIVATE_REPOSITORIES_TOKEN }}
       - name: Find the current system
         run: echo "SYSTEM=$(nix eval --impure --raw --expr builtins.currentSystem)" >> "$GITHUB_ENV"
       - name: Evaluate the checks only macOS has
@@ -89,7 +89,7 @@ jobs:
           fetch-depth: 0
       - uses: cachix/install-nix-action@v31
         with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          github_access_token: ${{ secrets.PRIVATE_REPOSITORIES_TOKEN }}
       - name: Check the types of the documentation site
         run: nix run .#dotfiles-docs -- check
       - name: Build the documentation site

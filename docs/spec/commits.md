@@ -20,7 +20,8 @@ A release is a pull request merged into `main`.
 
 - **CI checks every pull request:** it evaluates the flake and checks formatting, without building the machines. It runs
   on Linux, and on macOS only what needs it, such as evaluating nix-darwin hosts. The documentation site is
-  type-checked and built on Linux too.
+  type-checked and built on Linux too. Its GitHub token, in the `PRIVATE_REPOSITORIES_TOKEN` secret, reads all
+  of the owner's repositories.
 - **Merging is always done by a person**, with GitHub's default merge commit. Nothing merges on its own.
 - **CI tags each release** with the date of its merge, `YYYY.MM.DD`, adding `.1`, `.2`… when a day has several, and
   the changelog shows the tag next to the release.

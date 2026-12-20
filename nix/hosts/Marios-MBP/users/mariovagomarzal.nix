@@ -38,6 +38,7 @@
     lua.home
     mpv.home
     neovim.home
+    server.home
     obsidian.home
     opencode.home
     packages.home

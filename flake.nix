@@ -53,6 +53,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    marios-server = {
+      url = "github:mariovagomarzal/marios-server";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     quire = {
       url = "github:mariovagomarzal/quire";
       flake = false;
